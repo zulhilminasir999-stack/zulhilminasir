@@ -799,7 +799,7 @@ export default function ProjectDetailPage() {
                         <span>The X</span>
                       </a>
                       <a
-                        href="https://t.me/+60149337414"
+                        href="https://t.me/zulhilminasir9"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-end gap-2 !text-white/95 hover:!text-white active:!text-white/75 transition-colors text-xs font-medium tracking-wider uppercase py-0.5"
@@ -2037,7 +2037,7 @@ export default function ProjectDetailPage() {
                   The X
                 </a>
                 <a
-                  href="https://t.me/+60149337414"
+                  href="https://t.me/zulhilminasir9"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-white hover:text-white/80 transition-colors text-[15px]"

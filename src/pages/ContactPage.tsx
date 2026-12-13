@@ -51,7 +51,7 @@ const SOCIAL_LINKS = [
   { label: "Behance", url: "https://behance.net" },
   { label: "Facebook", url: "https://www.facebook.com/zulhilmi.nasir.1/" },
   { label: "The X", url: "https://x.com/syemzi" },
-  { label: "Telegram", url: "https://t.me/+60149337414" },
+  { label: "Telegram", url: "https://t.me/zulhilminasir9" },
 ];
 
 export default function ContactPage() {
@@ -763,7 +763,7 @@ export default function ContactPage() {
                           <span className="normal-case">The X</span>
                         </a>
                         <a
-                          href="https://t.me/+60149337414"
+                          href="https://t.me/zulhilminasir9"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center justify-end gap-2 !text-white/95 hover:!text-white active:!text-white/75 transition-colors text-xs font-medium tracking-wider normal-case py-0.5"
@@ -861,7 +861,7 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 border border-zinc-200 bg-white">
             {/* Left Card: Telegram */}
             <a
-              href="https://t.me/+60149337414"
+              href="https://t.me/zulhilminasir9"
               target="_blank"
               rel="noopener noreferrer"
               onTouchStart={(e) => handleCardTouchStart("telegram", e)}
@@ -1307,7 +1307,7 @@ export default function ContactPage() {
                   The X
                 </a>
                 <a
-                  href="https://t.me/+60149337414"
+                  href="https://t.me/zulhilminasir9"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-white hover:text-white/80 transition-colors text-[15px]"
