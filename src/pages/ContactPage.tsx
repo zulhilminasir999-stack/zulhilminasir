@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence, LayoutGroup } from "motion/react";
-import { ArrowUpRight, Check, Copy, Mail, Moon, Plus, Sun, X } from "lucide-react";
+import { ArrowUpRight, Mail, Moon, Plus, Sun, X } from "lucide-react";
 import { useLenis } from "lenis/react";
 import { useReveal } from "../context/RevealContext";
 import { FloatingMenu } from "../components/FloatingMenu";
@@ -46,12 +46,12 @@ const CONTACT_FAQS: FaqItem[] = [
 ];
 
 const SOCIAL_LINKS = [
-  { label: "LinkedIn", url: "https://linkedin.com" },
-  { label: "GitHub", url: "https://github.com" },
+  { label: "LinkedIn", url: "https://www.linkedin.com/in/zulhilminasir1999" },
+  { label: "GitHub", url: "https://github.com/zulhilminasir999-stack" },
   { label: "Behance", url: "https://behance.net" },
-  { label: "Facebook", url: "https://facebook.com" },
-  { label: "The X", url: "https://x.com" },
-  { label: "Telegram", url: "https://t.me" },
+  { label: "Facebook", url: "https://www.facebook.com/zulhilmi.nasir.1/" },
+  { label: "The X", url: "https://x.com/syemzi" },
+  { label: "Telegram", url: "https://t.me/+60149337414" },
 ];
 
 export default function ContactPage() {
@@ -73,11 +73,9 @@ export default function ContactPage() {
   const mobileMenuPanelRef = useRef<HTMLDivElement | null>(null);
 
   const [isEmailHovered, setIsEmailHovered] = useState(false);
-  const [emailCopied, setEmailCopied] = useState(false);
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
   const [mobileHeldCard, setMobileHeldCard] = useState<"telegram" | "email" | null>(null);
-  const emailBoxRef = useRef<HTMLButtonElement | null>(null);
-  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const emailBoxRef = useRef<HTMLAnchorElement | null>(null);
   const touchStateRef = useRef<{
     card: "telegram" | "email";
     startX: number;
@@ -88,6 +86,7 @@ export default function ContactPage() {
   const lastLongHoldEndRef = useRef<number>(0);
 
   const EMAIL_ADDRESS = "zulhilminasir999@gmail.com";
+  const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL_ADDRESS)}`;
 
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
@@ -259,7 +258,6 @@ export default function ContactPage() {
     return () => {
       window.removeEventListener("blur", resetHeldState);
       document.removeEventListener("visibilitychange", resetHeldState);
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
       if (holdTimerRef.current) clearTimeout(holdTimerRef.current);
     };
   }, []);
@@ -348,34 +346,13 @@ export default function ContactPage() {
     }
   };
 
-  const handleEmailMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleEmailMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const rect = emailBoxRef.current?.getBoundingClientRect();
     if (!rect) return;
     setCursorPos({
       x: e.clientX - rect.left,
       y: e.clientY - rect.top,
     });
-  };
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL_ADDRESS);
-    } catch {
-      const textarea = document.createElement("textarea");
-      textarea.value = EMAIL_ADDRESS;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textarea);
-    }
-
-    setEmailCopied(true);
-    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-    copyTimerRef.current = setTimeout(() => {
-      setEmailCopied(false);
-    }, 2400);
   };
 
   const clearMobileCardHold = (recordLongHoldEnd = false) => {
@@ -786,7 +763,7 @@ export default function ContactPage() {
                           <span className="normal-case">The X</span>
                         </a>
                         <a
-                          href="https://t.me"
+                          href="https://t.me/+60149337414"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center justify-end gap-2 !text-white/95 hover:!text-white active:!text-white/75 transition-colors text-xs font-medium tracking-wider normal-case py-0.5"
@@ -884,7 +861,7 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 border border-zinc-200 bg-white">
             {/* Left Card: Telegram */}
             <a
-              href="https://t.me"
+              href="https://t.me/+60149337414"
               target="_blank"
               rel="noopener noreferrer"
               onTouchStart={(e) => handleCardTouchStart("telegram", e)}
@@ -954,10 +931,12 @@ export default function ContactPage() {
               </span>
             </a>
 
-            {/* Right Card: Email (Click to Copy + Cursor Tooltip) */}
-            <button
+            {/* Right Card: Email (Direct Gmail Compose + Cursor Tooltip) */}
+            <a
               ref={emailBoxRef}
-              type="button"
+              href={GMAIL_COMPOSE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               onTouchStart={(e) => handleCardTouchStart("email", e)}
               onTouchMove={handleCardTouchMove}
               onTouchEnd={handleCardTouchEnd}
@@ -965,12 +944,13 @@ export default function ContactPage() {
               onContextMenu={(e) => {
                 if (isMobile) e.preventDefault();
               }}
+              onDragStart={(e) => {
+                if (isMobile) e.preventDefault();
+              }}
               onClick={(e) => {
                 if (isMobile && Date.now() - lastLongHoldEndRef.current < 450) {
                   e.preventDefault();
-                  return;
                 }
-                handleCopyEmail();
               }}
               onMouseMove={(e) => {
                 if (!isMobile) handleEmailMouseMove(e);
@@ -1004,7 +984,20 @@ export default function ContactPage() {
                 } group-hover:-translate-y-3 group-hover:opacity-0 whitespace-nowrap`}
               >
                 <span>Email</span>
-                <Copy className="w-5 h-5 sm:w-[21px] sm:h-[21px] stroke-[1.8] shrink-0" aria-hidden="true" />
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-5 h-5 sm:w-[22px] sm:h-[22px] shrink-0"
+                  aria-hidden="true"
+                >
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
               </span>
 
               {/* Hover Reveal State */}
@@ -1015,26 +1008,14 @@ export default function ContactPage() {
                     : "opacity-0 translate-y-3"
                 } group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 ease-out px-4`}
               >
-                {emailCopied ? (
-                  <>
-                    <span className="inline-flex items-center gap-2 text-lg sm:text-2xl lg:text-[26px] font-medium !text-white tracking-tight whitespace-nowrap">
-                      <Check className="w-5 h-5 sm:w-6 sm:h-6 !text-white shrink-0" aria-hidden="true" />
-                      <span className="!text-white">Email copied!</span>
-                    </span>
-                    <span className="text-xs !text-white/80">{EMAIL_ADDRESS}</span>
-                  </>
-                ) : (
-                  <>
-                    <span className="inline-flex items-center gap-2.5 text-lg sm:text-2xl lg:text-[26px] font-medium !text-white tracking-tight whitespace-nowrap">
-                      <span className="!text-white">Weeeell &mdash; I&apos;ll reply</span>
-                      <Mail className="w-5 h-5 sm:w-6 sm:h-6 !text-white shrink-0" aria-hidden="true" />
-                    </span>
-                    <span className="text-xs !text-white/80">{EMAIL_ADDRESS}</span>
-                  </>
-                )}
+                <span className="inline-flex items-center gap-2.5 text-lg sm:text-2xl lg:text-[26px] font-medium !text-white tracking-tight whitespace-nowrap">
+                  <span className="!text-white">Weeeell &mdash; I&apos;ll reply</span>
+                  <Mail className="w-5 h-5 sm:w-6 sm:h-6 !text-white shrink-0" aria-hidden="true" />
+                </span>
+                <span className="text-xs !text-white/80">{EMAIL_ADDRESS}</span>
               </span>
 
-              {/* Cursor-following "Copy Email" tag on desktop */}
+              {/* Cursor-following "Open Gmail" tag on desktop */}
               {isEmailHovered && (
                 <span
                   aria-hidden="true"
@@ -1043,10 +1024,10 @@ export default function ContactPage() {
                   }}
                   className="hidden md:inline-flex pointer-events-none absolute top-0 left-0 z-20 items-center px-3 py-1.5 rounded-md bg-white border border-white/80 text-xs font-semibold !text-[#2563EB] shadow-[0_8px_24px_rgba(0,0,0,0.16)] whitespace-nowrap"
                 >
-                  {emailCopied ? "Copied!" : "Copy Email"}
+                  Open Gmail
                 </span>
               )}
-            </button>
+            </a>
           </div>
         </section>
 
@@ -1326,7 +1307,7 @@ export default function ContactPage() {
                   The X
                 </a>
                 <a
-                  href="https://t.me"
+                  href="https://t.me/+60149337414"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-white hover:text-white/80 transition-colors text-[15px]"

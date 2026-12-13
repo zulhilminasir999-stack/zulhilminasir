@@ -1235,7 +1235,7 @@ export default function HomePage({ isLoading, setIsLoading }: HomePageProps) {
                           <span className="normal-case">The X</span>
                         </a>
                         <a
-                          href="https://t.me"
+                          href="https://t.me/+60149337414"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center justify-end gap-2 !text-white/95 hover:!text-white active:!text-white/75 transition-colors text-xs font-medium tracking-wider normal-case py-0.5"
@@ -1751,7 +1751,7 @@ export default function HomePage({ isLoading, setIsLoading }: HomePageProps) {
                   The X
                 </a>
                 <a 
-                  href="https://t.me" 
+                  href="https://t.me/+60149337414" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="text-white hover:text-white/80 transition-colors text-[15px]"
