@@ -42,7 +42,7 @@ export default function AboutMe30Sec({ theme = "dark" }: AboutMeProps) {
 
           {/* Paragraph 2: Always visible */}
           <p style={{ textAlign: "justify", textAlignLast: "left" }}>
-            Today, I combine web development, UI/UX principles, CMS management, and AI-assisted development to build intuitive, responsive, and user-focused digital solutions. With hands-on experience using Visual Studio Code (VS Code), Figma, WordPress, SiteGiant, HTML, CSS, JavaScript, and AI-powered development tools such as Google Antigravity, Claude Code, Codex, and Cline. I work across website development, interface customisation, wireframing, prototyping, and digital platform management to transform user and business requirements into practical digital solutions.
+            Today, I combine web development, UI/UX principles, CMS management, and AI-assisted development to build intuitive, responsive, and user-focused digital solutions. With hands-on experience using Visual Studio Code (VS Code), Figma, WordPress, SiteGiant, HTML, CSS, and AI-powered development tools such as Google Antigravity, Claude Code, Codex, and Cline. I work across website development, interface customisation, wireframing, prototyping, and digital platform management to transform user and business requirements into practical digital solutions.
           </p>
 
           {/* Mobile More Button (at bottom of earlier 2 paragraphs when collapsed) */}

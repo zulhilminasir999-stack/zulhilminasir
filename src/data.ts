@@ -712,7 +712,7 @@ export const CAPABILITIES_DATA: CapabilityDetail[] = [
     ],
     toolsUsed: ["Adobe Photoshop", "Adobe Illustrator", "Adobe Firefly", "Midjourney"],
     showcases: [
-      { title: "Interpack Processing & Packaging Event (Germany)", image: "/DemoPic/IP.jpg", projectId: "interpack", url: "/case-study-project/interpack" },
+      { title: "Interpack Processing & Packaging Event (Germany)", image: "/Interpack/interpack-2026-logo.jpg", projectId: "interpack", url: "/case-study-project/interpack" },
       { title: "Newton R&D Centre | Corporate Social Media Design", image: "/DemoPic/NT.jpg", isComingSoon: true },
       { title: "Money Pocket (CK Lighting X Black Hanifah)", image: "/DemoPic/MP.jpg", isComingSoon: true }
     ],

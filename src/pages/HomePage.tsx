@@ -1727,7 +1727,7 @@ export default function HomePage({ isLoading, setIsLoading }: HomePageProps) {
               <div className="flex flex-col gap-3 text-sm lg:min-w-[120px]">
                 <span className="text-white font-sans text-xs uppercase tracking-widest mb-2 font-bold">Socials</span>
                 <a 
-                  href="https://linkedin.com" 
+                  href="https://www.linkedin.com/in/zulhilminasir1999" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="text-white hover:text-white/80 transition-colors text-[15px]"
@@ -1735,7 +1735,23 @@ export default function HomePage({ isLoading, setIsLoading }: HomePageProps) {
                   LinkedIn
                 </a>
                 <a 
-                  href="https://facebook.com" 
+                  href="https://github.com/zulhilminasir999-stack" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="text-white hover:text-white/80 transition-colors text-[15px]"
+                >
+                  GitHub
+                </a>
+                <a 
+                  href="https://www.instagram.com/zulhilminasir_/" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="text-white hover:text-white/80 transition-colors text-[15px]"
+                >
+                  Instagram
+                </a>
+                <a 
+                  href="https://www.facebook.com/zulhilmi.nasir.1/" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="text-white hover:text-white/80 transition-colors text-[15px]"
@@ -1743,7 +1759,7 @@ export default function HomePage({ isLoading, setIsLoading }: HomePageProps) {
                   Facebook
                 </a>
                 <a 
-                  href="https://x.com" 
+                  href="https://x.com/syemzi" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="text-white hover:text-white/80 transition-colors text-[15px]"
@@ -1757,14 +1773,6 @@ export default function HomePage({ isLoading, setIsLoading }: HomePageProps) {
                   className="text-white hover:text-white/80 transition-colors text-[15px]"
                 >
                   Telegram
-                </a>
-                <a 
-                  href="https://github.com" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="text-white hover:text-white/80 transition-colors text-[15px]"
-                >
-                  GitHub
                 </a>
               </div>
             </div>

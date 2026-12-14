@@ -48,7 +48,7 @@ const CONTACT_FAQS: FaqItem[] = [
 const SOCIAL_LINKS = [
   { label: "LinkedIn", url: "https://www.linkedin.com/in/zulhilminasir1999" },
   { label: "GitHub", url: "https://github.com/zulhilminasir999-stack" },
-  { label: "Behance", url: "https://behance.net" },
+  { label: "Instagram", url: "https://www.instagram.com/zulhilminasir_/" },
   { label: "Facebook", url: "https://www.facebook.com/zulhilmi.nasir.1/" },
   { label: "The X", url: "https://x.com/syemzi" },
   { label: "Telegram", url: "https://t.me/zulhilminasir9" },
@@ -1283,7 +1283,7 @@ export default function ContactPage() {
                   Socials
                 </span>
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/zulhilminasir1999"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-white hover:text-white/80 transition-colors text-[15px]"
@@ -1291,7 +1291,23 @@ export default function ContactPage() {
                   LinkedIn
                 </a>
                 <a
-                  href="https://facebook.com"
+                  href="https://github.com/zulhilminasir999-stack"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white hover:text-white/80 transition-colors text-[15px]"
+                >
+                  GitHub
+                </a>
+                <a
+                  href="https://www.instagram.com/zulhilminasir_/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white hover:text-white/80 transition-colors text-[15px]"
+                >
+                  Instagram
+                </a>
+                <a
+                  href="https://www.facebook.com/zulhilmi.nasir.1/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-white hover:text-white/80 transition-colors text-[15px]"
@@ -1299,7 +1315,7 @@ export default function ContactPage() {
                   Facebook
                 </a>
                 <a
-                  href="https://x.com"
+                  href="https://x.com/syemzi"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-white hover:text-white/80 transition-colors text-[15px]"
@@ -1313,14 +1329,6 @@ export default function ContactPage() {
                   className="text-white hover:text-white/80 transition-colors text-[15px]"
                 >
                   Telegram
-                </a>
-                <a
-                  href="https://github.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white hover:text-white/80 transition-colors text-[15px]"
-                >
-                  GitHub
                 </a>
               </div>
             </div>

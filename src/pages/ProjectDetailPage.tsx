@@ -56,6 +56,9 @@ export default function ProjectDetailPage() {
     string | null
   >(null);
   const { triggerReveal, triggerFullLoading } = useReveal();
+  const interpackVideoRef = useRef<HTMLVideoElement | null>(null);
+  const interpackUserPausedRef = useRef(false);
+  const interpackProgrammaticPauseRef = useRef(false);
 
   const handleMobileImageClick = (src: string) => {
     if (window.innerWidth < 640 && src) {
@@ -253,12 +256,43 @@ export default function ProjectDetailPage() {
   useEffect(() => {
     if (project) {
       setCurrentHeroImage(
-        project.galleryImages && project.galleryImages.length > 0
-          ? project.galleryImages[0]
-          : project.imageUrl,
+        isInterpack
+          ? "/Interpack/interpack-2026-logo2.jpg"
+          : project.galleryImages && project.galleryImages.length > 0
+            ? project.galleryImages[0]
+            : project.imageUrl,
       );
     }
-  }, [project]);
+  }, [project, isInterpack]);
+
+  useEffect(() => {
+    if (!isInterpack) return;
+    const video = interpackVideoRef.current;
+    if (!video) return;
+
+    video.muted = true;
+    interpackUserPausedRef.current = false;
+    interpackProgrammaticPauseRef.current = false;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            if (!interpackUserPausedRef.current && video.paused) {
+              video.play().catch(() => {});
+            }
+          } else if (!video.paused) {
+            interpackProgrammaticPauseRef.current = true;
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [isInterpack, id]);
 
   const handleRandomizeHeroImage = () => {
     const available = AI_RELATED_IMAGES.filter(
@@ -867,20 +901,38 @@ export default function ProjectDetailPage() {
         <div className="relative w-full h-auto sm:h-screen flex flex-col sm:flex-row sm:items-end overflow-hidden pt-14 sm:pt-0 bg-white sm:bg-transparent">
           {/* Background Image: real size landscape on mobile, full-screen on desktop */}
           <div className="relative sm:absolute sm:inset-0 sm:z-0 w-full overflow-hidden bg-white sm:bg-transparent">
-            <img
-              src={
-                currentHeroImage ||
-                (project?.galleryImages && project.galleryImages.length > 0
-                  ? project.galleryImages[0]
-                  : project?.imageUrl || "")
-              }
-              alt={`${project?.title || "Project"} background`}
-              className="w-full h-auto sm:h-full object-contain sm:object-cover select-none pointer-events-none block"
-              style={{
-                objectPosition: project?.objectPosition || "center 30%",
-              }}
-              referrerPolicy="no-referrer"
-            />
+            {isInterpack ? (
+              <picture className="block w-full sm:h-full">
+                <source
+                  media="(max-width: 639px)"
+                  srcSet="/Interpack/interpack-2026-logo.jpg"
+                />
+                <img
+                  src="/Interpack/interpack-2026-logo2.jpg"
+                  alt={`${project?.title || "Project"} background`}
+                  className="w-full h-auto sm:h-full object-contain sm:object-cover select-none pointer-events-none block"
+                  style={{
+                    objectPosition: project?.objectPosition || "center 30%",
+                  }}
+                  referrerPolicy="no-referrer"
+                />
+              </picture>
+            ) : (
+              <img
+                src={
+                  currentHeroImage ||
+                  (project?.galleryImages && project.galleryImages.length > 0
+                    ? project.galleryImages[0]
+                    : project?.imageUrl || "")
+                }
+                alt={`${project?.title || "Project"} background`}
+                className="w-full h-auto sm:h-full object-contain sm:object-cover select-none pointer-events-none block"
+                style={{
+                  objectPosition: project?.objectPosition || "center 30%",
+                }}
+                referrerPolicy="no-referrer"
+              />
+            )}
             {/* Elegant overlay: dark gradients for beautiful visual blending and cinematic feel (desktop only, removed on mobile) */}
             <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-[#0A2947]/80 via-[#0A2947]/30 to-black/20 pointer-events-none" />
             <div className="hidden sm:block absolute inset-0 bg-gradient-to-r from-[#0A2947]/50 via-[#0A2947]/10 to-transparent pointer-events-none" />
@@ -1093,7 +1145,8 @@ export default function ProjectDetailPage() {
               img1Src.includes("ck3") ||
               img1Src.includes("ck") ||
               isPFM ||
-              isBuffBox;
+              isBuffBox ||
+              isInterpack;
             const finalImg1Src =
               isCKLighting
                 ? "/CK Lighting Web/ck2.jpg"
@@ -1105,9 +1158,50 @@ export default function ProjectDetailPage() {
                       ? "/PFM/PFM6.jpg"
                       : isBuffBox
                         ? "/Buff/Buff Cling Film on Sunlit Grass.png"
-                        : img1Src;
+                        : isInterpack
+                          ? "/Interpack/I-tg_tgpw-P.jpg"
+                          : img1Src;
 
             if (isLongImage) {
+              if (isInterpack) {
+                return (
+                  <>
+                    <div
+                      className="hidden sm:block z-10 w-full relative sm:sticky cursor-default bg-white px-5 sm:px-0 py-1.5 sm:py-3"
+                      onClick={() => handleMobileImageClick("/Interpack/I-tg_tgpw-P.jpg")}
+                    >
+                      <img
+                        src="/Interpack/I-tg_tgpw-P.jpg"
+                        alt="Interpack Showcase"
+                        className="w-[98%] sm:w-[96%] mx-auto h-auto block select-none rounded-none"
+                        referrerPolicy="no-referrer"
+                      />
+                    </div>
+                    <div
+                      className="sm:hidden z-10 w-full relative cursor-pointer bg-white px-5 py-2"
+                      onClick={() => handleMobileImageClick("/Interpack/I-tg-P.jpg")}
+                    >
+                      <img
+                        src="/Interpack/I-tg-P.jpg"
+                        alt="Interpack TG Showcase"
+                        className="w-full h-auto block select-none rounded-none"
+                        referrerPolicy="no-referrer"
+                      />
+                    </div>
+                    <div
+                      className="sm:hidden z-10 w-full relative cursor-pointer bg-white px-5 pt-2 pb-4"
+                      onClick={() => handleMobileImageClick("/Interpack/I-tgpw-P.jpg")}
+                    >
+                      <img
+                        src="/Interpack/I-tgpw-P.jpg"
+                        alt="Interpack TGPW Showcase"
+                        className="w-full h-auto block select-none rounded-none"
+                        referrerPolicy="no-referrer"
+                      />
+                    </div>
+                  </>
+                );
+              }
               const displaySrc =
                 isCKLighting
                   ? "/CK Lighting Web/ck2.jpg"
@@ -1249,6 +1343,36 @@ export default function ProjectDetailPage() {
                   alt="Buff Packaging Artwork Blueprint"
                   referrerPolicy="no-referrer"
                 />
+              </div>
+            ) : isInterpack ? (
+              <div className="-mx-6 sm:mx-0 flex flex-col gap-4 sm:gap-6 lg:gap-8">
+                {[
+                  {
+                    src: "/Interpack/I-tg.jpg",
+                    alt: "Interpack TG Stretch & Newton Banner",
+                  },
+                  {
+                    src: "/Interpack/I-N.jpg",
+                    alt: "Interpack Newton & Cargosafe Banner",
+                  },
+                  {
+                    src: "/Interpack/Interpack China - TG.jpg?v=2",
+                    alt: "Interpack China Shanghai Expo Banner",
+                  },
+                ].map((banner) => (
+                  <div
+                    key={banner.src}
+                    className="w-full overflow-hidden cursor-pointer sm:cursor-default px-5 sm:px-0"
+                    onClick={() => handleMobileImageClick(banner.src)}
+                  >
+                    <img
+                      src={banner.src}
+                      alt={banner.alt}
+                      className="w-full h-auto block select-none rounded-none"
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                ))}
               </div>
             ) : (
               <div className="-mx-6 sm:mx-0 grid grid-cols-1 md:grid-cols-12 gap-0 sm:gap-4 lg:gap-6 items-stretch">
@@ -1426,10 +1550,12 @@ export default function ProjectDetailPage() {
                         ? "/RepX/RepX5.jpg"
                         : isBuffBox
                           ? "/Buff/Buff Packaging_mockup 5.jpg"
-                          : project.galleryImages &&
-                              project.galleryImages.length > 4
-                            ? project.galleryImages[4]
-                            : "/TGPW/TGPW Site Map.jpg",
+                          : isInterpack
+                            ? "/Interpack/3D%20BOOTH%20TG%20IP.jpg"
+                            : project.galleryImages &&
+                                project.galleryImages.length > 4
+                              ? project.galleryImages[4]
+                              : "/TGPW/TGPW Site Map.jpg",
               )
             }
           >
@@ -1445,10 +1571,12 @@ export default function ProjectDetailPage() {
                         ? "/RepX/RepX5.jpg"
                         : isBuffBox
                           ? "/Buff/Buff Packaging_mockup 5.jpg"
-                          : project.galleryImages &&
-                              project.galleryImages.length > 4
-                            ? project.galleryImages[4]
-                            : "/TGPW/TGPW Site Map.jpg"
+                          : isInterpack
+                            ? "/Interpack/3D%20BOOTH%20TG%20IP.jpg"
+                            : project.galleryImages &&
+                                project.galleryImages.length > 4
+                              ? project.galleryImages[4]
+                              : "/TGPW/TGPW Site Map.jpg"
               }
               alt={
                 isPFM
@@ -1457,7 +1585,9 @@ export default function ProjectDetailPage() {
                     ? "RepX 5"
                     : isBuffBox
                       ? "Buff Packaging Mockup 5"
-                      : "Gallery Sticky 1"
+                      : isInterpack
+                        ? "Interpack 3D Booth Showcase"
+                        : "Gallery Sticky 1"
               }
               className="w-full h-auto object-contain block select-none rounded-none"
               onError={(e) => {
@@ -1490,7 +1620,7 @@ export default function ProjectDetailPage() {
           )}
 
           {/* Image 3 (Previously Image 2) */}
-          {!isCKLighting && (
+          {!isCKLighting && !isInterpack && (
             <div
               className={`relative w-full ${(isTriply || isRepX || isTGPowerWrap || isPFM || isBuffBox) ? "h-auto z-20 overflow-visible flex flex-col justify-center bg-transparent" : "sm:sticky sm:top-0 h-auto sm:h-screen z-20 shadow-none sm:shadow-2xl overflow-hidden flex flex-col justify-center bg-transparent sm:bg-zinc-900"} cursor-pointer sm:cursor-default pb-5 sm:pb-0`}
               onClick={() =>
@@ -1611,7 +1741,11 @@ export default function ProjectDetailPage() {
 
         {/* Added Full-width Image Section (Between Solution & Key Results) */}
         <div
-          className="w-full relative bg-zinc-900 z-50 cursor-pointer sm:cursor-default px-5 sm:px-0 pb-5 sm:pb-0"
+          className={`w-full relative z-50 cursor-pointer sm:cursor-default ${
+            isInterpack
+              ? "bg-white px-5 sm:px-0 py-4 sm:py-10"
+              : "bg-zinc-900 px-5 sm:px-0 pb-5 sm:pb-0"
+          }`}
           onClick={() =>
             handleMobileImageClick(
               isPFM
@@ -1626,9 +1760,11 @@ export default function ProjectDetailPage() {
                         ? "/Triply/Triply9.jpg"
                         : isBuffBox
                           ? "/Buff/Buff Packaging_mockup 3.png"
-                          : project?.galleryImages && project.galleryImages.length > 5
-                            ? project.galleryImages[5]
-                            : project?.imageUrl || "",
+                          : isInterpack
+                            ? "/Interpack/I-CountDown.jpg"
+                            : project?.galleryImages && project.galleryImages.length > 5
+                              ? project.galleryImages[5]
+                              : project?.imageUrl || "",
             )
           }
         >
@@ -1646,9 +1782,11 @@ export default function ProjectDetailPage() {
                         ? "/Triply/Triply9.jpg"
                         : isBuffBox
                           ? "/Buff/Buff Packaging_mockup 3.png"
-                          : project?.galleryImages && project.galleryImages.length > 5
-                            ? project.galleryImages[5]
-                            : project?.imageUrl || ""
+                          : isInterpack
+                            ? "/Interpack/I-CountDown.jpg"
+                            : project?.galleryImages && project.galleryImages.length > 5
+                              ? project.galleryImages[5]
+                              : project?.imageUrl || ""
             }
             alt={
               isPFM
@@ -1663,9 +1801,13 @@ export default function ProjectDetailPage() {
                         ? "Triply 9 Showcase"
                         : isBuffBox
                           ? "Buff Packaging 3 Showcase"
-                          : "Solution Showcase"
+                          : isInterpack
+                            ? "Interpack Countdown Showcase"
+                            : "Solution Showcase"
             }
-            className="w-full h-auto block select-none rounded-none"
+            className={`${
+              isInterpack ? "w-full sm:w-[84%] mx-auto" : "w-full"
+            } h-auto block select-none rounded-none`}
             referrerPolicy="no-referrer"
           />
         </div>
@@ -1804,11 +1946,16 @@ export default function ProjectDetailPage() {
           </div>
         )}
 
-        {/* Section 8: Final Full-width Image */}
+        {/* Section 8: Final Full-width Image / Video */}
         {!isRepX && (
           <div
-            className="w-full relative bg-zinc-900 z-50 cursor-pointer sm:cursor-default px-5 sm:px-0 pb-5 sm:pb-0"
-            onClick={() =>
+            className={`w-full relative z-50 ${
+              isInterpack
+                ? "bg-white cursor-default px-5 sm:px-0 py-4 sm:py-10"
+                : "bg-zinc-900 cursor-pointer sm:cursor-default px-5 sm:px-0 pb-5 sm:pb-0"
+            }`}
+            onClick={() => {
+              if (isInterpack) return;
               handleMobileImageClick(
                 isTriply
                   ? "/Triply/Triply14.png"
@@ -1823,29 +1970,52 @@ export default function ProjectDetailPage() {
                           : project.galleryImages && project.galleryImages.length > 6
                             ? project.galleryImages[6]
                             : "/TGPW/TGPW8.jpg",
-              )
-            }
+              );
+            }}
           >
-            <img
-              src={
-                isTriply
-                  ? "/Triply/Triply14.png"
-                  : isTGPowerWrap
-                    ? "/TGPW/TGPW8.jpg"
-                    : isCKLighting
-                      ? "/CK Lighting Web/ck11.jpg"
-                      : isPFM
-                        ? "/PFM/PFM10.jpg"
-                        : isBuffBox
-                          ? "/Buff/Buff Packaging_mockup 4.jpg"
-                          : project.galleryImages && project.galleryImages.length > 6
-                            ? project.galleryImages[6]
-                            : "/TGPW/TGPW8.jpg"
-              }
-              alt={isPFM ? "PFM 10 Showcase" : isBuffBox ? "Buff Packaging 4 Showcase" : "Final Gallery Image"}
-              className={`w-full ${isCKLighting || isTGPowerWrap || isTriply || isPFM || isBuffBox ? "h-auto block rounded-none" : "h-auto sm:h-screen object-contain sm:object-cover block rounded-none"}`}
-              referrerPolicy="no-referrer"
-            />
+            {isInterpack ? (
+              <video
+                ref={interpackVideoRef}
+                src="/Interpack/Interpack%20Booth%20TG.MP4"
+                controls
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                onPause={() => {
+                  if (interpackProgrammaticPauseRef.current) {
+                    interpackProgrammaticPauseRef.current = false;
+                  } else {
+                    interpackUserPausedRef.current = true;
+                  }
+                }}
+                onPlay={() => {
+                  interpackUserPausedRef.current = false;
+                }}
+                className="w-[95%] sm:w-[91%] mx-auto h-auto block rounded-none bg-black"
+              />
+            ) : (
+              <img
+                src={
+                  isTriply
+                    ? "/Triply/Triply14.png"
+                    : isTGPowerWrap
+                      ? "/TGPW/TGPW8.jpg"
+                      : isCKLighting
+                        ? "/CK Lighting Web/ck11.jpg"
+                        : isPFM
+                          ? "/PFM/PFM10.jpg"
+                          : isBuffBox
+                            ? "/Buff/Buff Packaging_mockup 4.jpg"
+                            : project.galleryImages && project.galleryImages.length > 6
+                              ? project.galleryImages[6]
+                              : "/TGPW/TGPW8.jpg"
+                }
+                alt={isPFM ? "PFM 10 Showcase" : isBuffBox ? "Buff Packaging 4 Showcase" : "Final Gallery Image"}
+                className={`w-full ${isCKLighting || isTGPowerWrap || isTriply || isPFM || isBuffBox ? "h-auto block rounded-none" : "h-auto sm:h-screen object-contain sm:object-cover block rounded-none"}`}
+                referrerPolicy="no-referrer"
+              />
+            )}
           </div>
         )}
 
@@ -2013,7 +2183,7 @@ export default function ProjectDetailPage() {
                   Socials
                 </span>
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/zulhilminasir1999"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-white hover:text-white/80 transition-colors text-[15px]"
@@ -2021,7 +2191,23 @@ export default function ProjectDetailPage() {
                   LinkedIn
                 </a>
                 <a
-                  href="https://facebook.com"
+                  href="https://github.com/zulhilminasir999-stack"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white hover:text-white/80 transition-colors text-[15px]"
+                >
+                  GitHub
+                </a>
+                <a
+                  href="https://www.instagram.com/zulhilminasir_/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white hover:text-white/80 transition-colors text-[15px]"
+                >
+                  Instagram
+                </a>
+                <a
+                  href="https://www.facebook.com/zulhilmi.nasir.1/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-white hover:text-white/80 transition-colors text-[15px]"
@@ -2029,7 +2215,7 @@ export default function ProjectDetailPage() {
                   Facebook
                 </a>
                 <a
-                  href="https://x.com"
+                  href="https://x.com/syemzi"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-white hover:text-white/80 transition-colors text-[15px]"
@@ -2043,14 +2229,6 @@ export default function ProjectDetailPage() {
                   className="text-white hover:text-white/80 transition-colors text-[15px]"
                 >
                   Telegram
-                </a>
-                <a
-                  href="https://github.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white hover:text-white/80 transition-colors text-[15px]"
-                >
-                  GitHub
                 </a>
               </div>
             </div>
