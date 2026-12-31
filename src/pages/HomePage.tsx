@@ -1251,44 +1251,6 @@ export default function HomePage({ isLoading, setIsLoading }: HomePageProps) {
                           <span className="normal-case">Telegram</span>
                         </a>
                       </div>
-
-                      {/* White divider line (similar to above line) and View My CV button */}
-                      <div className="w-full border-t border-white/50 pt-7 mt-7 flex flex-col items-end text-right">
-                        <a
-                          href="/assets/aistudio/Zulhilmi_Nasir_My_Resume_UIUX_Web_Developer_df74f7a2.pdf"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => {
-                            document.documentElement.style.overflow = "";
-                            document.body.style.overflow = "";
-                            lenis?.start();
-                            setIsMobileMenuOpen(false);
-                          }}
-                          className="ml-auto inline-flex items-center justify-end gap-2.5 group active:scale-[0.98] transition-transform"
-                        >
-                          <ArrowUpRight
-                            className="w-7 h-7 sm:w-8 sm:h-8 !text-white stroke-[2.25] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                            aria-hidden="true"
-                          />
-                          <span className="inline-flex items-center justify-center gap-2 whitespace-nowrap bg-white !text-[#2563EB] font-semibold uppercase text-[clamp(1rem,4.8vw,1.35rem)] leading-none tracking-[-0.02em] px-5 py-3 rounded-full shadow-md group-hover:bg-white/95 transition-colors">
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              viewBox="0 0 24 24"
-                              fill="currentColor"
-                              className="w-4 h-4 shrink-0"
-                              aria-hidden="true"
-                            >
-                              <path d="M14.25 2.25V6a2.25 2.25 0 0 0 2.25 2.25h3.75l-6-6Z" />
-                              <path
-                                fillRule="evenodd"
-                                clipRule="evenodd"
-                                d="M6 2.25A2.25 2.25 0 0 0 3.75 4.5v15A2.25 2.25 0 0 0 6 21.75h12a2.25 2.25 0 0 0 2.25-2.25V9.75H16.5a3.75 3.75 0 0 1-3.75-3.75V2.25H6Zm1.5 6a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5h-3Zm0 4a.75.75 0 0 0 0 1.5h9a.75.75 0 0 0 0-1.5h-9Zm0 3.75a.75.75 0 0 0 0 1.5h9a.75.75 0 0 0 0-1.5h-9Z"
-                              />
-                            </svg>
-                            <span>View My CV</span>
-                          </span>
-                        </a>
-                      </div>
                     </div>
                   </motion.div>
                 )}
@@ -1398,7 +1360,7 @@ export default function HomePage({ isLoading, setIsLoading }: HomePageProps) {
             {/* Bottom Row: Crafting Digital Design heading aligned side-by-side with ServiceCardSlider */}
             <div className="flex flex-col items-center sm:items-start lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 lg:gap-8 w-full mt-auto pt-0 sm:pt-6 md:pt-0 pointer-events-auto -translate-y-11 sm:-translate-y-4 md:-translate-y-5 lg:-translate-y-6">
               <div className="p-0 m-0 text-center sm:text-left max-w-2xl lg:max-w-3xl xl:max-w-4xl w-full">
-                <div className="space-y-4 -translate-y-6 sm:translate-y-6 md:translate-y-8 lg:translate-y-10 flex flex-col items-center sm:items-start w-full">
+                <div className="space-y-4 -translate-y-6 sm:translate-y-6 md:translate-y-8 lg:translate-y-10 flex flex-col items-center sm:items-start w-full text-[19px]">
                   <h2 className="font-sans font-medium sm:font-semibold text-[19px] sm:text-2xl md:text-[32px] lg:text-[38px] xl:text-[44px] tracking-tight !text-white leading-[1.25] sm:leading-[1.2] text-center sm:text-left">
                     {/* Mobile: 3 Lines with Satoshi font and Semi-Bold */}
                     <div 
@@ -1407,17 +1369,17 @@ export default function HomePage({ isLoading, setIsLoading }: HomePageProps) {
                     >
                       <span className="block whitespace-nowrap overflow-visible text-center leading-[1.25] font-semibold">
                         <WordsStagger trigger={!isLoading} delay={0.2} className="!text-white flex-nowrap whitespace-nowrap justify-center leading-[1.25] font-semibold">
-                          Agent Experience(AX)
+                          Transforming
                         </WordsStagger>
                       </span>
                       <span className="block whitespace-nowrap overflow-visible text-center leading-[1.25] font-semibold">
                         <WordsStagger trigger={!isLoading} delay={0.32} className="!text-white flex-nowrap whitespace-nowrap justify-center leading-[1.25] font-semibold">
-                          Developer for Humans,
+                          User Needs Into
                         </WordsStagger>
                       </span>
                       <span className="block whitespace-nowrap overflow-visible text-center leading-[1.25] font-semibold">
                         <WordsStagger trigger={!isLoading} delay={0.44} className="!text-white flex-nowrap whitespace-nowrap justify-center leading-[1.25] font-semibold">
-                          AI Agents & Intelligent Systems
+                          Digital Experiences.
                         </WordsStagger>
                       </span>
                     </div>
@@ -1426,12 +1388,12 @@ export default function HomePage({ isLoading, setIsLoading }: HomePageProps) {
                     <div className="hidden sm:block font-satoshi font-semibold" style={{ fontFamily: "'Satoshi', system-ui, sans-serif", fontWeight: 600 }}>
                       <span className="block whitespace-nowrap overflow-visible">
                         <WordsStagger trigger={!isLoading} delay={0.3} className="!text-white flex-nowrap whitespace-nowrap font-semibold">
-                          Agent Experience(AX) Developer for
+                          Transforming User Needs
                         </WordsStagger>
                       </span>
                       <span className="block whitespace-nowrap overflow-visible mt-1 sm:mt-1.5 md:mt-2">
                         <WordsStagger trigger={!isLoading} delay={0.45} className="!text-white flex-nowrap whitespace-nowrap font-semibold">
-                          Humans, AI Agents & Intelligent Systems
+                          Into Digital Experiences
                         </WordsStagger>
                       </span>
                     </div>
@@ -1646,32 +1608,6 @@ export default function HomePage({ isLoading, setIsLoading }: HomePageProps) {
               <h2 className="text-2xl sm:text-4xl md:text-5xl font-sans font-medium tracking-tight text-white !text-[#ffffff] leading-[1.15] max-w-full mb-10">
                 zulhilminasir999@gmail.com
               </h2>
-
-              {/* Download Resume button */}
-              <a
-                href="/assets/aistudio/Zulhilmi_Nasir_My_Resume_UIUX_Web_Developer_df74f7a2.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white text-[#2563EB] hover:bg-white/90 active:scale-95 transition-all px-7 py-3.5 rounded-full font-sans font-semibold tracking-wide text-sm shadow-xl group cursor-pointer"
-              >
-                <span className="inline-flex items-center justify-center">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    className="w-4 h-4 shrink-0"
-                    aria-hidden="true"
-                  >
-                    <path d="M14.25 2.25V6a2.25 2.25 0 0 0 2.25 2.25h3.75l-6-6Z" />
-                    <path
-                      fillRule="evenodd"
-                      clipRule="evenodd"
-                      d="M6 2.25A2.25 2.25 0 0 0 3.75 4.5v15A2.25 2.25 0 0 0 6 21.75h12a2.25 2.25 0 0 0 2.25-2.25V9.75H16.5a3.75 3.75 0 0 1-3.75-3.75V2.25H6Zm1.5 6a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5h-3Zm0 4a.75.75 0 0 0 0 1.5h9a.75.75 0 0 0 0-1.5h-9Zm0 3.75a.75.75 0 0 0 0 1.5h9a.75.75 0 0 0 0-1.5h-9Z"
-                    />
-                  </svg>
-                </span>
-                <span>View My CV</span>
-              </a>
             </div>
 
             {/* Right part: Explore & Socials columns */}
