@@ -31,58 +31,30 @@ export default function TypewriterSection({ scrollYProgress }: TypewriterSection
   ];
 
   const [stringIndex, setStringIndex] = useState(0);
-  const [charIndex, setCharIndex] = useState(0);
   const [isFading, setIsFading] = useState(false);
-  const [displayedText, setDisplayedText] = useState("");
 
   const sectionRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(sectionRef, { once: false, amount: 0.2 });
 
   useEffect(() => {
     if (!isInView) {
-      setDisplayedText("");
-      setCharIndex(0);
       setIsFading(false);
       return;
     }
 
     if (isFading) {
-      // Fade out duration is 1000ms. When complete, switch to the next string and reset typing
-      const fadeOutTimeout = setTimeout(() => {
-        setDisplayedText("");
-        setCharIndex(0);
+      const fadeOutTimeout = window.setTimeout(() => {
         setStringIndex((prev) => (prev + 1) % strings.length);
         setIsFading(false);
-      }, 1000);
-      return () => clearTimeout(fadeOutTimeout);
+      }, 700);
+      return () => window.clearTimeout(fadeOutTimeout);
     }
 
-    const currentString = strings[stringIndex];
-    const leadingMatch = currentString.match(/^\s+/);
-    const leadingCount = leadingMatch ? leadingMatch[0].length : 0;
-
-    if (charIndex === 0 && leadingCount > 0) {
-      const typingTimeout = setTimeout(() => {
-        setDisplayedText(currentString.substring(0, leadingCount + 1));
-        setCharIndex(leadingCount + 1);
-      }, 35);
-      return () => clearTimeout(typingTimeout);
-    }
-
-    if (charIndex < currentString.length) {
-      const typingTimeout = setTimeout(() => {
-        setDisplayedText(currentString.substring(0, charIndex + 1));
-        setCharIndex((prev) => prev + 1);
-      }, 35);
-      return () => clearTimeout(typingTimeout);
-    } else {
-      // Typing finished. Stay visible for 4 seconds, then trigger fade out
-      const stayTimeout = setTimeout(() => {
-        setIsFading(true);
-      }, 4000);
-      return () => clearTimeout(stayTimeout);
-    }
-  }, [charIndex, isFading, stringIndex, isInView]);
+    const stayTimeout = window.setTimeout(() => {
+      setIsFading(true);
+    }, 5000);
+    return () => window.clearTimeout(stayTimeout);
+  }, [isFading, stringIndex, isInView, strings.length]);
 
   const [isMobile, setIsMobile] = useState(() => {
     if (typeof window !== "undefined") {
@@ -133,11 +105,7 @@ export default function TypewriterSection({ scrollYProgress }: TypewriterSection
   const naturalScrollY = useTransform(smoothScrollProgress, [0.58, 1.0], ["0vh", "-10vh"]);
 
   const renderFormattedText = (text: string) => {
-    if (!text) {
-      return (
-        <span className="inline-block w-[3px] sm:w-[4px] h-[1.1em] bg-white ml-1.5 align-middle animate-[blink_1s_infinite]" />
-      );
-    }
+    if (!text) return null;
 
     const tokens = text.split(/(\s+)/);
     const elements: React.ReactNode[] = [];
@@ -162,12 +130,7 @@ export default function TypewriterSection({ scrollYProgress }: TypewriterSection
       );
     });
 
-    return (
-      <>
-        {elements}
-        <span className="inline-block w-[3px] sm:w-[4px] h-[1.1em] bg-white ml-1.5 align-middle animate-[blink_1s_infinite]" />
-      </>
-    );
+    return <>{elements}</>;
   };
 
   if (isMobile) {
@@ -184,7 +147,7 @@ export default function TypewriterSection({ scrollYProgress }: TypewriterSection
                 : { opacity: 0, y: 16, filter: "blur(8px)" }
             }
             transition={{
-              opacity: { duration: isFading ? 1.0 : 0.8, delay: isFading ? 0 : 0.05, ease: [0.215, 0.61, 0.355, 1] },
+              opacity: { duration: 0.7, ease: [0.215, 0.61, 0.355, 1] },
               y: { duration: 0.8, delay: 0.05, ease: [0.215, 0.61, 0.355, 1] },
               filter: { duration: 0.8, delay: 0.05, ease: [0.215, 0.61, 0.355, 1] },
             }}
@@ -194,7 +157,7 @@ export default function TypewriterSection({ scrollYProgress }: TypewriterSection
               id="typewriter-text" 
               className="text-white font-sans font-medium block whitespace-pre-wrap text-[19px]"
             >
-              {renderFormattedText(displayedText)}
+              {renderFormattedText(strings[stringIndex])}
             </span>
           </motion.h2>
 
@@ -320,7 +283,7 @@ export default function TypewriterSection({ scrollYProgress }: TypewriterSection
               : { opacity: 0, y: 16, filter: "blur(8px)" }
           }
           transition={{
-            opacity: { duration: isFading ? 1.0 : 0.8, delay: isFading ? 0 : 0.05, ease: [0.215, 0.61, 0.355, 1] },
+            opacity: { duration: 0.7, ease: [0.215, 0.61, 0.355, 1] },
             y: { duration: 0.8, delay: 0.05, ease: [0.215, 0.61, 0.355, 1] },
             filter: { duration: 0.8, delay: 0.05, ease: [0.215, 0.61, 0.355, 1] },
           }}
@@ -328,9 +291,9 @@ export default function TypewriterSection({ scrollYProgress }: TypewriterSection
         >
           <span 
             id="typewriter-text" 
-            className="text-white font-sans font-medium block whitespace-pre-wrap text-[19px] sm:text-[30px] md:text-[36px] lg:text-[41px] xl:text-[41px]"
+            className="text-white font-sans font-medium block whitespace-pre-wrap text-justify [text-align-last:left] text-[19px] sm:text-[30px] md:text-[36px] lg:text-[41px] xl:text-[41px]"
           >
-            {renderFormattedText(displayedText)}
+            {renderFormattedText(strings[stringIndex])}
           </span>
         </motion.h2>
 
