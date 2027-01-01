@@ -814,7 +814,7 @@ export default function CaseStudyPage() {
           {/* Background Image: real size landscape on mobile, full-screen on desktop */}
           <div className="relative sm:absolute sm:inset-0 sm:z-0 w-full overflow-hidden bg-white sm:bg-transparent">
             <img 
-              src={randomImage || capability.image} 
+              src={id === "visual-design" ? "/Newton%20SM/Newton%20Cover.jpg" : (randomImage || capability.image)} 
               alt={`${capability.title} background`}
               className="w-full h-auto sm:h-full object-contain sm:object-cover select-none pointer-events-none block"
               style={{ objectPosition: "center 30%" }}
@@ -935,13 +935,17 @@ export default function CaseStudyPage() {
         <div className="relative bg-zinc-900 z-50 w-full flex flex-col sm:block">
            {/* Image 1 */}
            <div 
-             className="relative sm:sticky sm:top-0 h-auto sm:h-screen w-full overflow-hidden cursor-pointer sm:cursor-default"
-             onClick={() => handleMobileImageClick(galleryImages[0])}
+             className={`relative sm:sticky sm:top-0 w-full overflow-hidden cursor-pointer sm:cursor-default ${
+               id === "visual-design" ? "h-auto bg-white px-6 sm:px-12 lg:px-16" : "h-auto sm:h-screen"
+             }`}
+             onClick={() => handleMobileImageClick(id === "visual-design" ? "/Newton%20SM/Newton1.jpg" : galleryImages[0])}
            >
              <img 
-               src={galleryImages[0]} 
-               alt="Gallery 1"
-               className="w-full h-auto sm:h-full object-contain sm:object-cover block" 
+               src={id === "visual-design" ? "/Newton%20SM/Newton1.jpg" : galleryImages[0]} 
+               alt={id === "visual-design" ? "Newton Social Media Carousel 1" : "Gallery 1"}
+               className={`w-full h-auto ${
+                 id === "visual-design" ? "" : "sm:h-full object-contain sm:object-cover"
+               } block`} 
                referrerPolicy="no-referrer"
              />
            </div>
@@ -958,17 +962,19 @@ export default function CaseStudyPage() {
              />
            </div>
            {/* Image 3 */}
-           <div 
-             className="relative sm:sticky sm:top-0 h-auto sm:h-screen w-full overflow-hidden cursor-pointer sm:cursor-default"
-             onClick={() => handleMobileImageClick(galleryImages[2] || "/Images/Thumbnail Mobile TGPW.jpg")}
-           >
-             <img 
-               src={galleryImages[2] || "/Images/Thumbnail Mobile TGPW.jpg"} 
-               alt="Gallery 3"
-               className="w-full h-auto sm:h-full object-contain sm:object-cover block" 
-               referrerPolicy="no-referrer"
-             />
-           </div>
+           {id !== "visual-design" && (
+             <div 
+               className="relative sm:sticky sm:top-0 h-auto sm:h-screen w-full overflow-hidden cursor-pointer sm:cursor-default"
+               onClick={() => handleMobileImageClick(galleryImages[2] || "/Images/Thumbnail Mobile TGPW.jpg")}
+             >
+               <img 
+                 src={galleryImages[2] || "/Images/Thumbnail Mobile TGPW.jpg"} 
+                 alt="Gallery 3"
+                 className="w-full h-auto sm:h-full object-contain sm:object-cover block" 
+                 referrerPolicy="no-referrer"
+               />
+             </div>
+           )}
         </div>
 
         {/* Section 5: The Challenge */}
@@ -1189,30 +1195,6 @@ export default function CaseStudyPage() {
               </h2>
 
               {/* Download Resume button matching main page */}
-              <a
-                href="/assets/aistudio/Zulhilmi_Nasir_My_Resume_UIUX_Web_Developer_df74f7a2.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white text-[#2563EB] hover:bg-white/90 active:scale-95 transition-all px-7 py-3.5 rounded-full font-sans font-semibold tracking-wide text-sm shadow-xl group cursor-pointer"
-              >
-                <span className="inline-flex items-center justify-center">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    className="w-4 h-4 shrink-0"
-                    aria-hidden="true"
-                  >
-                    <path d="M14.25 2.25V6a2.25 2.25 0 0 0 2.25 2.25h3.75l-6-6Z" />
-                    <path
-                      fillRule="evenodd"
-                      clipRule="evenodd"
-                      d="M6 2.25A2.25 2.25 0 0 0 3.75 4.5v15A2.25 2.25 0 0 0 6 21.75h12a2.25 2.25 0 0 0 2.25-2.25V9.75H16.5a3.75 3.75 0 0 1-3.75-3.75V2.25H6Zm1.5 6a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5h-3Zm0 4a.75.75 0 0 0 0 1.5h9a.75.75 0 0 0 0-1.5h-9Zm0 3.75a.75.75 0 0 0 0 1.5h9a.75.75 0 0 0 0-1.5h-9Z"
-                    />
-                  </svg>
-                </span>
-                <span>View My CV</span>
-              </a>
             </div>
 
             {/* Right part: Explore & Socials columns */}

@@ -39,6 +39,7 @@ export function CreativeApproach() {
       "/Logo2/Node.js.png",
       "/Logo2/TypeScript.png",
       "/Logo2/Cloudflare.png",
+      "/Logo2/GitHub.png",
     ];
     preloadUrls.forEach((url) => {
       const img = new Image();
@@ -489,7 +490,7 @@ export function CreativeApproach() {
         <img
           src="/Logo2/Sleek Design.png"
           alt="Sleek Design"
-          className="h-[25px] w-auto max-w-[124px] object-contain pointer-events-none"
+          className="h-[34px] sm:h-[40px] w-auto max-w-full sm:max-w-[164px] object-contain pointer-events-none"
           loading="lazy"
           referrerPolicy="no-referrer"
         />
@@ -638,6 +639,18 @@ export function CreativeApproach() {
             TypeScript
           </span>
         </div>
+      ),
+    },
+    {
+      name: "GitHub",
+      render: () => (
+        <img
+          src="/Logo2/GitHub.png"
+          alt="GitHub"
+          className="h-[26px] sm:h-[29px] w-auto max-w-full sm:max-w-[126px] object-contain pointer-events-none"
+          loading="lazy"
+          referrerPolicy="no-referrer"
+        />
       ),
     },
   ];
